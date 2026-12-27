@@ -1,0 +1,6 @@
+# What the installer downloads, and the fingerprint each file has to have. name | address | sha256
+android.img.gz|https://sourceforge.net/projects/andyyan-gsi/files/lineage-21-td/lineage-21.0-20250621-UNOFFICIAL-arm64_bgN-signed.img.gz/download|2ad81102b6902737c182d791f0f88c0c1e31aa11e7f7d0c3e3864c49b04a4aa6
+duration_predictor.onnx|https://huggingface.co/Supertone/supertonic-3/resolve/main/onnx/duration_predictor.onnx|c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db
+text_encoder.onnx|https://huggingface.co/Supertone/supertonic-3/resolve/main/onnx/text_encoder.onnx|c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff
+vector_estimator.onnx|https://huggingface.co/Supertone/supertonic-3/resolve/main/onnx/vector_estimator.onnx|883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c
+vocoder.onnx|https://huggingface.co/Supertone/supertonic-3/resolve/main/onnx/vocoder.onnx|085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba
