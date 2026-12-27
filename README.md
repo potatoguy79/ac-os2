@@ -1,8 +1,14 @@
 # AC OS2 for the Rabbit R1
 
-![The home screen, the weather and a song playing](pictures/screens.png)
+![The home screen with a song playing, the weather, and the controls](pictures/screens.png)
+
+*Screenshots from a real R1. The song is Be Sincere by Neb.*
 
 This turns your Rabbit R1 into a small Android device with its own look. You get real apps (Spotify, YouTube, anything from the Play Store), a lock screen that shows your music and its lyrics, a voice assistant called Jarvis, a camera, weather, and a remote so you can use the R1 from your computer or phone. After that, updates come over Wi-Fi, straight from the R1's own settings.
+
+The home screen takes its colors from whatever you're listening to. The weather is a picture of the sky outside, and you can drag along the hills to see any hour of the day:
+
+![Seattle now, Seattle at 1 in the morning, and the week](pictures/weather.png)
 
 It's free. You don't need to know anything about programming.
 
