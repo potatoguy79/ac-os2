@@ -22,7 +22,7 @@ You need a USB-C data cable, 10 GB free on your computer and about 45 minutes.
 
 **This wipes your R1, removes rabbitOS and voids the warranty.** You can [go back to rabbitOS](guide/go-back.md) but the warranty stays void.
 
-The installer is new and hasn't been run on a real R1 start to finish yet. I set mine up by hand with almost the same steps. If it breaks, [open an issue](../../issues) with your log.txt.
+The installer is new and I haven't tested it on an R1 yet. I set mine up by hand with almost the same steps. If it breaks, [open an issue](../../issues) with your log.txt.
 
 ## Help
 
