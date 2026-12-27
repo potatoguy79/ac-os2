@@ -1,63 +1,46 @@
-# Installing from a Mac
+# Mac
 
-Any Mac from the last ten years or so is fine. There's nothing to install first.
+## 1. Get your R1 unlocked
 
-## 1. Ask Rabbit to unlock it
-
-Rabbit has a switch for this on their website. Without it the R1 won't accept anything new.
-
-1. Turn the R1 on and connect it to Wi-Fi. If it wants to update, let it finish, then restart it once.
-2. On your computer, open [Rabbit's page about developer mode](https://www.rabbit.tech/support/article/unlock-bootloader-rabbit-r1) and log in to your Rabbit account from there.
-3. Go to **settings**, then **r1**, and turn on **developer mode**.
-4. It asks you to type a sentence that says you know the warranty is over, and your R1's IMEI (a long number, it's on the R1 in its device info). Do that and confirm.
-5. In the same place, turn on **bootloader unlock**.
-6. Leave the R1 on and on Wi-Fi for about five minutes so it hears about it.
-
-Rabbit changes their website now and then. If the buttons have other names, look for anything with "developer" or "unlock" in it.
+1. Turn on your R1, connect it to Wi-Fi and let it finish any updates. Restart it once.
+2. Go to [Rabbit's developer mode page](https://www.rabbit.tech/support/article/unlock-bootloader-rabbit-r1) and log in to your Rabbit account from there.
+3. Open **settings**, then **r1**, and turn on **developer mode**. You have to type a sentence about the warranty and your IMEI, which is in the R1's device info.
+4. Turn on **bootloader unlock** in the same spot.
+5. Leave the R1 on Wi-Fi for 5 minutes.
 
 ## 2. Download AC OS2
 
-1. **[Click here to download it](https://github.com/potatoguy79/ac-os2/archive/refs/heads/main.zip)** (about 110 MB).
-2. Open your Downloads folder. If you see **ac-os2-main.zip**, double-click it. You'll get a folder called **ac-os2-main**.
+1. **[Download AC OS2](https://github.com/potatoguy79/ac-os2/archive/refs/heads/main.zip)** (110 MB)
+2. If it's still a ZIP in your Downloads, double-click it.
 
 ## 3. Run it
 
-If you double-click the file, your Mac will probably refuse to open it, because it isn't from the App Store. This way always works:
+1. Press Command + Space, type `terminal` and press Return.
+2. Type `bash` and a space.
+3. Drag **install-mac.command** from the ac-os2-main folder into the Terminal window and press Return.
+4. Allow access to your Downloads folder if it asks.
+5. Type `yes` and press Return.
 
-1. Press Command and the space bar together, type `terminal` and press Return. A window with text opens.
-2. Type `bash` and then a space. Don't press Return yet.
-3. Open the **ac-os2-main** folder and drag the file **install-mac.command** into that window. A long line of text shows up after the word bash. That's right.
-4. Now press Return.
-5. If your Mac asks whether Terminal may use your Downloads folder, say yes.
-6. Read what it says, type `yes` and press Return.
+Click **Allow** if your Mac asks about connecting an accessory.
 
-If your Mac asks to let an accessory connect when you plug the R1 in, click **Allow**.
+## 4. Follow the window
 
-## What you'll see
+It counts up to 5.
 
-The window counts from 1 to 5.
+1. **Downloading**, 10 to 30 minutes.
+2. **Connecting.** Turn off the R1 (hold the side button), unplug it, press Return, then plug it back in. It should say FASTBOOT. If nothing happens after 30 seconds, unplug it, turn it off and try again. This can take a few tries.
+3. **Unlocking.** If the R1 asks something, press the side button.
+4. **Installing**, about 10 minutes. Don't unplug it.
+5. **First start**, about 10 minutes. It shows an unlocked warning first, that's normal.
 
-| | What's happening | How long |
-|---|---|---|
-| 1 | Downloading. Go do something else. | 10 to 30 minutes |
-| 2 | It asks you to turn the R1 off, unplug it, and plug it back in. The R1 then says FASTBOOT in small letters. | 1 minute |
-| 3 | Unlocking. If the R1 asks something, press its side button for yes. | 1 minute |
-| 4 | Installing. **Don't touch the cable.** | 10 minutes |
-| 5 | The first start. The R1 shows a warning that it's unlocked, and then it takes a while. | 10 minutes |
+Unplug it when it says **That's it. Your R1 has AC OS2.**
 
-To turn the R1 off: hold the side button and choose power off. If it won't, keep holding for 10 to 15 seconds until the screen goes black.
+## 5. Set up your R1
 
-Step 2 can take a couple of tries. The R1 only listens for about a second after you plug it in. If nothing happens in half a minute, unplug it, make sure it's off, and plug it in again.
+- Connect to Wi-Fi in Settings
+- Sign in to the Play Store to get your apps
+- Check Settings, then Software update
 
-When it says **That's it. Your R1 has AC OS2**, unplug it.
+Swipe up for home, in from the side for back, and down from the top for controls.
 
-## The first five minutes on your R1
-
-- Swipe up to go home. Swipe in from the left or right edge to go back. Swipe down from the top for the controls.
-- The wheel scrolls and changes the volume. Everything works by touch too.
-- Open **Settings** and join your Wi-Fi.
-- Open the Play Store and sign in with Google to get your apps.
-- Go to Settings, then **Software update**, to see if there's anything newer.
-- Say "Hey Jarvis" and ask it something.
-
-If it says the device isn't certified by Google when you sign in, see [Fixing problems](problems.md#google-says-my-device-isnt-certified).
+Something not working? [Fixing problems](problems.md)

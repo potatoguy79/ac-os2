@@ -103,7 +103,7 @@ else
   step "3 of 5  Unlocking"
   if [ "$(var unlocked)" != yes ]; then
     can=$("$FB" flashing get_unlock_ability 2>&1 | tee -a "$LOG" | grep -oE 'unlock_ability *[:=] *[0-9]+' | grep -oE '[0-9]+$')
-    [ "$can" != 0 ] || die "Rabbit hasn't allowed this R1 to be unlocked yet. Go back to step 1 of the guide (\"Ask Rabbit to unlock it\"), leave the R1 on and on Wi-Fi for a few minutes, then run this again."
+    [ "$can" != 0 ] || die "Rabbit hasn't allowed this R1 to be unlocked yet. Do step 1 of the guide again, leave the R1 on and on Wi-Fi for a few minutes, then run this again."
     echo "  From here on, what's on the R1 is deleted."; printf '  Type yes to unlock it: '; read -r a; [ "$a" = yes ] || die "Stopped. Nothing was changed."
     echo "  Look at the R1. If it asks something, press the side button to say yes."
     run flashing unlock; i=0; gone=0; while [ $i -lt 60 ] && [ $gone -lt 6 ]; do if there; then gone=0; [ "$(var unlocked)" = yes ] && break; else gone=$((gone+1)); fi; i=$((i+1)); sleep 2; done

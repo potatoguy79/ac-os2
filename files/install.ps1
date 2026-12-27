@@ -93,7 +93,7 @@ else {
   Step '3 of 5  Unlocking'
   if ((Ask 'unlocked') -ne 'yes') {
     $can = ((& $fb flashing get_unlock_ability 2>&1 | ForEach-Object { "$_" }) -join "`n"); Note $can
-    if ($can -match 'unlock_ability\s*[:=]\s*0\b') { Stop-Here 'Rabbit hasn''t allowed this R1 to be unlocked yet. Go back to step 1 of the guide ("Ask Rabbit to unlock it"), leave the R1 on and on Wi-Fi for a few minutes, then run this again.' }
+    if ($can -match 'unlock_ability\s*[:=]\s*0\b') { Stop-Here 'Rabbit hasn''t allowed this R1 to be unlocked yet. Do step 1 of the guide again, leave the R1 on and on Wi-Fi for a few minutes, then run this again.' }
     Write-Host "  From here on, what's on the R1 is deleted."; if (-not $test -and (Read-Host '  Type yes to unlock it') -ne 'yes') { Stop-Here 'Stopped. Nothing was changed.' }
     Write-Host '  Look at the R1. If it asks something, press the side button to say yes.'
     Run flashing unlock; $gone = 0; foreach ($i in 1..60) { if (There) { $gone = 0; if ((Ask 'unlocked') -eq 'yes') { break } } else { $gone++; if ($gone -ge 6) { break } }; Start-Sleep 2 }
