@@ -26,7 +26,7 @@ Windows doesn't know what an R1 is until you do this.
 
 ## 3. Download AC OS2
 
-1. **[Click here to download it](https://github.com/potatoguy79/ac-os2/archive/refs/heads/main.zip)** (about 130 MB).
+1. **[Click here to download it](https://github.com/potatoguy79/ac-os2/archive/refs/heads/main.zip)** (about 110 MB).
 2. Open your Downloads folder, right-click **ac-os2-main** and choose **Extract All**, then **Extract**.
 
 Don't skip the extracting. It won't work from inside the ZIP.

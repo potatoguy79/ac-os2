@@ -26,7 +26,7 @@ You'll need:
 - **Everything on the R1 gets deleted.** Copy off anything you want to keep.
 - **Your warranty ends.** Rabbit says so when you ask them to unlock it, and they mean it.
 - **rabbitOS goes away.** You can put it back later with Rabbit's own tool. [Here's how](guide/go-back.md).
-- **This installer is new.** AC OS2 runs every day on the R1 it was made on, and that one was set up with these same steps. The installer itself has been tested on computers and against a pretend R1, but it hasn't been through a lot of real ones yet. If you're one of the first and something goes wrong, [open an issue](../../issues) and paste what it said.
+- **This installer is new.** AC OS2 runs every day on the R1 it was made on. That one was set up by hand, with nearly the same steps. The installer that does it all for you has been tested on computers and against a pretend R1, but not on a real one from start to finish yet. If you're one of the first and something goes wrong, [open an issue](../../issues) and paste what it said.
 - Some banking apps won't run on an unlocked device. That's true for every unlocked Android device, not just this one.
 
 Rabbit doesn't make this and won't help you with it, so please don't write to them about it.

@@ -17,7 +17,7 @@ Rabbit changes their website now and then. If the buttons have other names, look
 
 ## 2. Download AC OS2
 
-1. **[Click here to download it](https://github.com/potatoguy79/ac-os2/archive/refs/heads/main.zip)** (about 130 MB).
+1. **[Click here to download it](https://github.com/potatoguy79/ac-os2/archive/refs/heads/main.zip)** (about 110 MB).
 2. Open your Downloads folder, right-click **ac-os2-main.zip** and choose **Extract Here**.
 
 ## 3. Run it
