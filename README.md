@@ -8,7 +8,7 @@ A new OS for the R1. It runs Android underneath, so you can install Spotify, You
 - Jarvis, a voice assistant
 - weather, camera, browser, files, notes and a bunch of other apps
 - a remote for using the R1 from your phone or computer
-- updates over Wi-Fi
+- updates over Wi-Fi - I will continue to release bug fixes, new features, new ui, and security updates with time
 
 ![](pictures/weather.png)
 
