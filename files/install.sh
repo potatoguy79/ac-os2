@@ -2,7 +2,7 @@
 # Puts AC OS2 on a Rabbit R1, from a Mac or a Linux PC. Start it with install-mac.command or install-linux.sh.
 cd "$(dirname "$0")" || exit 1
 HERE="$PWD"; WORK="$HERE/../downloads"; mkdir -p "$WORK/apps" "$WORK/voice"; LOG="$WORK/log.txt"; MAC=; [ "$(uname)" = Darwin ] && MAC=1
-FINAL=0bdcc8d1cf8f4cacd83851292a76a47e24666b531011e346c1e77631d4a2c029; SYS="$WORK/acos2-system.img"
+FINAL=e188b1be64b5dfbbc1ed60e7de41291ecf605d0d7ac96d87b071da1732672609; SYS="$WORK/acos2-system.img"
 b=$'\033[1m'; g=$'\033[32m'; y=$'\033[33m'; r=$'\033[31m'; n=$'\033[0m'
 say() { echo "$*"; echo "$*" >> "$LOG"; }
 step() { echo; say "${b}$*${n}"; }
@@ -40,7 +40,6 @@ echo "  - ends the R1's warranty"
 echo
 if [ -z "$ACOS_TEST" ]; then
   printf 'Type yes and press Return to go on: '; read -r a; case "$a" in yes|Yes|YES|y) ;; *) echo "OK, nothing was changed."; exit 0 ;; esac
-  echo; printf 'Your first name, so it can say good morning (or just press Return): '; read -r NAME; NAME=$(printf '%s' "$NAME" | tr -cd "A-Za-z0-9 .-" | cut -c1-24)
 fi
 
 # ---- 1. Everything it needs -----------------------------------------------------------------------
@@ -132,7 +131,7 @@ fi
 
 # ---- 5. The apps -----------------------------------------------------------------------------------
 step "5 of 5  The first start"
-if ! online; then echo "  The first start takes 3 to 6 minutes. A warning that it's unlocked, and then a long wait, is normal."
+if ! online; then echo "  The first start takes a few minutes. A warning that it's unlocked, and then a long wait, is normal."
   echo "  You may see Android's welcome screens. Leave them alone, they go away by themselves."; i=0; while [ $i -lt 1200 ]; do online && break; i=$((i+2)); [ $i = 720 ] && echo "  Still waiting. If the R1 is on and showing Android, unplug it and plug it back in."; sleep 2; done; fi
 online || die "The R1 didn't come back. If it's stuck on the unlocked warning, look at \"It won't start\" in guide/problems.md."
 i=0; while [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != 1 ] && [ $i -lt 300 ]; do i=$((i+2)); sleep 2; done; sleep 8
@@ -144,10 +143,10 @@ for f in encoder.onnx decoder.onnx joiner.onnx tokens.txt; do "$ADB" push jarvis
 if [ -f "$WORK/voice/vocoder.onnx" ]; then for f in "$WORK"/voice/*.onnx jarvis/indexer.bin jarvis/voice_M2.bin jarvis/meta.json; do "$ADB" push "$f" $D/voice/ >> "$LOG" 2>&1 || say "${y}    $(basename "$f") didn't copy${n}"; done; fi
 say "  Setting it up"
 "$ADB" root >> "$LOG" 2>&1; sleep 3; i=0; while ! online && [ $i -lt 30 ]; do i=$((i+1)); sleep 1; done
-"$ADB" push on-r1.sh /data/local/tmp/ >> "$LOG" 2>&1; "$ADB" shell "sh /data/local/tmp/on-r1.sh '$NAME'" </dev/null | tee -a "$LOG" | grep -q ready || die "Setting it up didn't finish. Run this again."
+"$ADB" push on-r1.sh /data/local/tmp/ >> "$LOG" 2>&1; "$ADB" shell "sh /data/local/tmp/on-r1.sh" </dev/null | tee -a "$LOG" | grep -q ready || die "Setting it up didn't finish. Run this again."
 "$ADB" reboot; echo "  One more restart"; sleep 20; i=0; while [ $i -lt 240 ]; do online && [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; i=$((i+2)); sleep 2; done; sleep 5
 "$ADB" shell "settings put global adb_enabled 0" </dev/null >> "$LOG" 2>&1   # USB commands off again, so a stranger's computer can't use them
 echo; echo "${g}${b}That's it. Your R1 has AC OS2.${n}"
-echo; echo "You can unplug it. Swipe down from the top for the controls, and join your Wi-Fi in Settings."
+echo; echo "Unplug it and look at its screen. It takes you through the rest: Wi-Fi and Google first, then AC OS2, then a check that everything works."
 echo "Updates come over Wi-Fi from now on: Settings, then Software update."
 echo "The \"downloads\" folder next to this isn't needed anymore."

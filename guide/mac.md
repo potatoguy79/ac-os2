@@ -37,9 +37,12 @@ Unplug it when it says **That's it. Your R1 has AC OS2.**
 
 ## 5. Set up your R1
 
-- Connect to Wi-Fi in Settings
-- Sign in to the Play Store to get your apps
-- Check Settings, then Software update
+It takes you through it on its own screen, in two parts.
+
+1. **Android's part.** Connect to Wi-Fi, then sign in to Google if you want apps from the Play Store. After you sign in there's a third step, **Register this R1**. It copies a number and opens Google's page, where you paste it. Google Play may refuse to open until you do, and it can take a few hours to notice.
+2. **AC OS2's part.** Your name, a look, and a check of the screen, wheel, speaker, microphone, camera and the rest. If something's wrong it tells you what to do.
+
+You can run the check again from Settings, **Device testing**, **System check**.
 
 Swipe up for home, in from the side for back, and down from the top for controls.
 

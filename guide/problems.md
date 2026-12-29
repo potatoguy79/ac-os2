@@ -43,7 +43,7 @@ Give it 15 minutes. If it's still stuck:
 
 ## Google says my device isn't certified
 
-1. Copy the long ID number from the message on the R1.
+1. Copy the long ID number from the message on the R1. If you're still in the setup, **Register this R1** does this for you.
 2. Enter it at [google.com/android/uncertified](https://www.google.com/android/uncertified) with the same Google account.
 3. Restart the R1. It can take a few hours.
 

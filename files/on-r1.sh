@@ -5,6 +5,7 @@ q settings put global device_provisioned 1
 q settings put secure user_setup_complete 1
 # Android's welcome screens are made for big phones and don't fit.
 for c in com.google.android.setupwizard/com.google.android.setupwizard.SetupWizardActivity com.google.android.setupwizard/com.google.android.setupwizard.predeferred.PreDeferredLifecycleScheduler org.lineageos.setupwizard/org.lineageos.setupwizard.SetupWizardActivity org.lineageos.setupwizard/org.lineageos.setupwizard.DeviceSpecificActivity; do q pm disable $c; done
+for p in com.google.android.setupwizard org.lineageos.setupwizard; do q pm disable-user --user 0 $p; done   # the line above only works with root
 q am force-stop com.google.android.setupwizard; q am force-stop org.lineageos.setupwizard
 q wm density 210
 q cmd role add-role-holder android.app.role.HOME os.ac.shell
@@ -40,6 +41,7 @@ q settings put system lockscreen_sounds_enabled 0; q settings put system sound_e
 q settings put global charging_sounds_enabled 0; q settings put global charging_vibration_enabled 0; q settings put secure charging_sounds_enabled 0; q settings put secure charging_vibration_enabled 0
 q settings put system screen_off_timeout 60000
 F=/sdcard/Android/data/os.ac.shell/files; chmod 2775 $F/stt $F/voice >/dev/null 2>&1; chmod 644 $F/stt/* $F/voice/* >/dev/null 2>&1
-[ -n "$1" ] && q settings put global acos_name "$1"
+# AC OS2's own first-time setup, which ends with a check of the whole R1.
+q settings put global acos_setup 1
 q input keyevent KEYCODE_WAKEUP; q input keyevent KEYCODE_HOME
 echo ready

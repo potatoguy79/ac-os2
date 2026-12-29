@@ -2,7 +2,7 @@
 $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'; $here = $PSScriptRoot; Set-Location -LiteralPath $here; [Environment]::CurrentDirectory = $here
 $win = $env:OS -eq 'Windows_NT'; $exe = if ($win) { '.exe' } else { '' }; $test = $env:ACOS_TEST
 $work = [IO.Path]::GetFullPath((Join-Path $here '../downloads')); foreach ($d in $work, "$work/apps", "$work/voice") { [void][IO.Directory]::CreateDirectory($d) }
-$log = "$work/log.txt"; $final = '0bdcc8d1cf8f4cacd83851292a76a47e24666b531011e346c1e77631d4a2c029'; $sys = "$work/acos2-system.img"
+$log = "$work/log.txt"; $final = 'e188b1be64b5dfbbc1ed60e7de41291ecf605d0d7ac96d87b071da1732672609'; $sys = "$work/acos2-system.img"
 function Note($t) { Add-Content -LiteralPath $log -Value "$t" }
 function Say($t, $c = 'Gray') { Write-Host $t -ForegroundColor $c; Note $t }
 function Step($t) { Write-Host ''; Say $t 'White' }
@@ -32,9 +32,7 @@ Write-Host "`nBefore you start, know that this:"
 Write-Host "  - deletes everything that's on the R1 now"
 Write-Host '  - takes rabbitOS off it (you can put it back, see guide\go-back.md)'
 Write-Host "  - ends the R1's warranty`n"
-$name = ''
-if (-not $test) { if ((Read-Host 'Type yes and press Enter to go on') -notmatch '^\s*(yes|y)\s*$') { Write-Host 'OK, nothing was changed.'; exit 0 }
-  $name = (Read-Host "`nYour first name, so it can say good morning (or just press Enter)") -replace '[^A-Za-z0-9 .-]', ''; if ($name.Length -gt 24) { $name = $name.Substring(0, 24) } }
+if (-not $test) { if ((Read-Host 'Type yes and press Enter to go on') -notmatch '^\s*(yes|y)\s*$') { Write-Host 'OK, nothing was changed.'; exit 0 } }
 
 # ---- 1. Everything it needs -----------------------------------------------------------------------
 Step '1 of 5  Downloading'
@@ -122,7 +120,7 @@ else {
 
 # ---- 5. The apps -----------------------------------------------------------------------------------
 Step '5 of 5  The first start'
-if (-not (Online)) { Write-Host "  The first start takes 3 to 6 minutes. A warning that it's unlocked, and then a long wait, is normal."; Write-Host "  You may see Android's welcome screens. Leave them alone, they go away by themselves."
+if (-not (Online)) { Write-Host "  The first start takes a few minutes. A warning that it's unlocked, and then a long wait, is normal."; Write-Host "  You may see Android's welcome screens. Leave them alone, they go away by themselves."
   if (-not (Wait-For { Online } 720)) { Write-Host '  Still waiting. If the R1 is on and showing Android, unplug it and plug it back in.'; if (-not (Wait-For { Online } 900)) { Stop-Here "The R1 didn't come back. If it's stuck on the unlocked warning, look at ""It won't start"" in guide\problems.md." } } }
 [void](Wait-For { "$(& $adb shell getprop sys.boot_completed 2>$null)".Trim() -eq '1' } 300); Start-Sleep 8
 Say '  Installing the apps'
@@ -135,10 +133,10 @@ foreach ($f in 'encoder.onnx', 'decoder.onnx', 'joiner.onnx', 'tokens.txt') { Pu
 if (Test-Path -LiteralPath "$work/voice/vocoder.onnx") { foreach ($f in Get-ChildItem "$work/voice/*.onnx") { Push $f.FullName "$d/voice/" }; foreach ($f in 'indexer.bin', 'voice_M2.bin', 'meta.json') { Push "$here/jarvis/$f" "$d/voice/" } }
 Say '  Setting it up'
 Note (& $adb root 2>&1); Start-Sleep 3; [void](Wait-For { Online } 30)
-Push "$here/on-r1.sh" '/data/local/tmp/'; $x = (& $adb shell "sh /data/local/tmp/on-r1.sh '$name'" 2>&1 | ForEach-Object { "$_" }) -join ' '; Note $x; if ($x -notmatch 'ready') { Stop-Here "Setting it up didn't finish. Run this again." }
+Push "$here/on-r1.sh" '/data/local/tmp/'; $x = (& $adb shell "sh /data/local/tmp/on-r1.sh" 2>&1 | ForEach-Object { "$_" }) -join ' '; Note $x; if ($x -notmatch 'ready') { Stop-Here "Setting it up didn't finish. Run this again." }
 & $adb reboot; Write-Host '  One more restart'; Start-Sleep 20; [void](Wait-For { (Online) -and ("$(& $adb shell getprop sys.boot_completed 2>$null)".Trim() -eq '1') } 240); Start-Sleep 5
 Note (& $adb shell 'settings put global adb_enabled 0' 2>&1)   # USB commands off again, so a stranger's computer can't use them
 Write-Host "`nThat's it. Your R1 has AC OS2." -ForegroundColor Green
-Write-Host "`nYou can unplug it. Swipe down from the top for the controls, and join your Wi-Fi in Settings."
+Write-Host "`nUnplug it and look at its screen. It takes you through the rest: Wi-Fi and Google first, then AC OS2, then a check that everything works."
 Write-Host 'Updates come over Wi-Fi from now on: Settings, then Software update.'
 Write-Host 'The "downloads" folder next to this isn''t needed anymore.'
