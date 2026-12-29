@@ -17,6 +17,7 @@ Keep USB debugging off when you're not using it. This Android build doesn't ask 
 - [LineageOS](https://lineageos.org), [Andy Yan](https://sourceforge.net/projects/andyyan-gsi/) and TrebleDroid
 - [r1_escape](https://github.com/RabbitHoleEscapeR1/r1_escape) for the fastboot method and `vbmeta.img`
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) for speech recognition ([license](../files/jarvis/LICENSE-hearing.txt))
+- [Parakeet TDT-CTC 110M](https://huggingface.co/nvidia/parakeet-tdt_ctc-110m-en) by NVIDIA for understanding what you said (CC BY 4.0), in [this 8-bit version](https://huggingface.co/punitd/sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8). The R1 downloads it over Wi-Fi, 130 MB, the first time
 - [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) by Supertone Inc. for Jarvis's voice ([license](../files/jarvis/LICENSE-voice.txt), the use restrictions in Attachment A apply to you too). `voice_M2.bin`, `indexer.bin` and `meta.json` are repacked from it.
 - [Inter](https://rsms.me/inter/) by Rasmus Andersson
 - [Open-Meteo](https://open-meteo.com) for weather
