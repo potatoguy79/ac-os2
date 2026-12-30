@@ -40,7 +40,7 @@ for o in $(cmd overlay list 2>/dev/null | grep -i lato | grep -o '[A-Za-z0-9_.]*
 q settings put system lockscreen_sounds_enabled 0; q settings put system sound_effects_enabled 0
 q settings put global charging_sounds_enabled 0; q settings put global charging_vibration_enabled 0; q settings put secure charging_sounds_enabled 0; q settings put secure charging_vibration_enabled 0
 q settings put system screen_off_timeout 60000
-F=/sdcard/Android/data/os.ac.shell/files; chmod 2775 $F/stt $F/voice >/dev/null 2>&1; chmod 644 $F/stt/* $F/voice/* >/dev/null 2>&1
+F=/sdcard/Android/data/os.ac.shell/files; chmod 2775 $F/stt $F/voice2 >/dev/null 2>&1; chmod 644 $F/stt/* $F/voice2/* >/dev/null 2>&1
 # AC OS2's own first-time setup, which ends with a check of the whole R1.
 q settings put global acos_setup 1
 q input keyevent KEYCODE_WAKEUP; q input keyevent KEYCODE_HOME

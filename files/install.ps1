@@ -1,7 +1,7 @@
 # Puts AC OS2 on a Rabbit R1, from a Windows PC. Start it with install-windows.bat.
 $ErrorActionPreference = 'Continue'; $ProgressPreference = 'SilentlyContinue'; $here = $PSScriptRoot; Set-Location -LiteralPath $here; [Environment]::CurrentDirectory = $here
 $win = $env:OS -eq 'Windows_NT'; $exe = if ($win) { '.exe' } else { '' }; $test = $env:ACOS_TEST
-$work = [IO.Path]::GetFullPath((Join-Path $here '../downloads')); foreach ($d in $work, "$work/apps", "$work/voice") { [void][IO.Directory]::CreateDirectory($d) }
+$work = [IO.Path]::GetFullPath((Join-Path $here '../downloads')); foreach ($d in $work, "$work/apps", "$work/voice2") { [void][IO.Directory]::CreateDirectory($d) }
 $log = "$work/log.txt"; $final = 'e188b1be64b5dfbbc1ed60e7de41291ecf605d0d7ac96d87b071da1732672609'; $sys = "$work/acos2-system.img"
 function Note($t) { Add-Content -LiteralPath $log -Value "$t" }
 function Say($t, $c = 'Gray') { Write-Host $t -ForegroundColor $c; Note $t }
@@ -46,8 +46,8 @@ Say '  The latest AC OS2 apps'
 Remove-Item -LiteralPath "$work/latest.json" -ErrorAction SilentlyContinue; if (-not (Fetch 'https://raw.githubusercontent.com/potatoguy79/acos2-updates/main/acos2.json' "$work/latest.json")) { Stop-Here "Couldn't reach GitHub. Is the internet working?" }
 $apps = @((Get-Content -Raw -LiteralPath "$work/latest.json" | ConvertFrom-Json).apps | Where-Object { $_.package -match '^[\w.]+$' }); if (-not ($apps | Where-Object { $_.package -eq 'os.ac.shell' })) { Stop-Here 'The list of apps came out wrong. Try again in a few minutes.' }
 foreach ($p in $apps) { if (-not (Get-Whole $p.url $p.sha256 "$work/apps/$($p.package).apk")) { Stop-Here "Couldn't download $($p.package)." } }
-if (-not $env:ACOS_SKIP_VOICE) { Say "  Jarvis's voice (400 MB)"
-  foreach ($f in 'duration_predictor', 'text_encoder', 'vector_estimator', 'vocoder') { $l = $links["$f.onnx"]; if (-not (Get-Whole $l[1] $l[2] "$work/voice/$f.onnx")) { Say "  Couldn't download it. Jarvis will use Android's plain voice instead." 'Yellow'; Remove-Item "$work/voice/*" -ErrorAction SilentlyContinue; break } } }
+if (-not $env:ACOS_SKIP_VOICE) { Say "  Jarvis's voice (165 MB)"
+  foreach ($f in 'duration_predictor', 'text_encoder', 'est_q8', 'vocoder') { $l = $links["$f.onnx"]; if (-not (Get-Whole $l[1] $l[2] "$work/voice2/$f.onnx")) { Say "  Couldn't download it. Jarvis will use Android's plain voice instead." 'Yellow'; Remove-Item "$work/voice2/*" -ErrorAction SilentlyContinue; break } } }
 if ((Test-Path -LiteralPath $sys) -and ((Sum $sys) -eq $final)) { Say '  The system is already here' }
 else { Say '  Android itself (1.4 GB)'; $l = $links['android.img.gz']; if (-not (Get-Whole $l[1] $l[2] "$work/android.img.gz")) { Stop-Here "Couldn't download Android. SourceForge is sometimes slow; try again in a while." }
   Say '  Putting the system together (a few minutes)'
@@ -127,10 +127,10 @@ Say '  Installing the apps'
 foreach ($p in @($apps | Where-Object { $_.package -eq 'os.ac.shell' }) + @($apps | Where-Object { $_.package -ne 'os.ac.shell' })) { Say "    $($p.package)"; $done = $false
   foreach ($i in 1..2) { $x = (& $adb install -r -g "$work/apps/$($p.package).apk" 2>&1 | ForEach-Object { "$_" }) -join ' '; Note $x; if ($LASTEXITCODE -eq 0) { $done = $true; break }; Start-Sleep 5 }; if (-not $done) { Stop-Here "Couldn't install $($p.package)." } }
 Say '  Teaching Jarvis to hear and speak'
-$d = '/sdcard/Android/data/os.ac.shell/files'; & $adb shell mkdir -p "$d/stt" "$d/voice"
+$d = '/sdcard/Android/data/os.ac.shell/files'; & $adb shell mkdir -p "$d/stt" "$d/voice2"
 function Push($f, $to) { $x = (& $adb push $f $to 2>&1 | ForEach-Object { "$_" }) -join ' '; Note $x; if ($LASTEXITCODE -ne 0) { Say "    $(Split-Path $f -Leaf) didn't copy" 'Yellow' } }
 foreach ($f in 'encoder.onnx', 'decoder.onnx', 'joiner.onnx', 'tokens.txt') { Push "$here/jarvis/$f" "$d/stt/" }
-if (Test-Path -LiteralPath "$work/voice/vocoder.onnx") { foreach ($f in Get-ChildItem "$work/voice/*.onnx") { Push $f.FullName "$d/voice/" }; foreach ($f in 'indexer.bin', 'voice_M2.bin', 'meta.json') { Push "$here/jarvis/$f" "$d/voice/" } }
+if (Test-Path -LiteralPath "$work/voice2/vocoder.onnx") { foreach ($f in Get-ChildItem "$work/voice2/*.onnx") { Push $f.FullName "$d/voice2/" }; foreach ($f in 'indexer.bin', 'voice_M2.bin', 'meta.json') { Push "$here/jarvis/$f" "$d/voice2/" } }
 Say '  Setting it up'
 Note (& $adb root 2>&1); Start-Sleep 3; [void](Wait-For { Online } 30)
 Push "$here/on-r1.sh" '/data/local/tmp/'; $x = (& $adb shell "sh /data/local/tmp/on-r1.sh" 2>&1 | ForEach-Object { "$_" }) -join ' '; Note $x; if ($x -notmatch 'ready') { Stop-Here "Setting it up didn't finish. Run this again." }

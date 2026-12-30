@@ -1,6 +1,6 @@
 # What the installer downloads, and the fingerprint each file has to have. name | address | sha256
 android.img.gz|https://sourceforge.net/projects/andyyan-gsi/files/lineage-21-td/lineage-21.0-20250621-UNOFFICIAL-arm64_bgN-signed.img.gz/download|2ad81102b6902737c182d791f0f88c0c1e31aa11e7f7d0c3e3864c49b04a4aa6
-duration_predictor.onnx|https://huggingface.co/Supertone/supertonic-3/resolve/main/onnx/duration_predictor.onnx|c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db
-text_encoder.onnx|https://huggingface.co/Supertone/supertonic-3/resolve/main/onnx/text_encoder.onnx|c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff
-vector_estimator.onnx|https://huggingface.co/Supertone/supertonic-3/resolve/main/onnx/vector_estimator.onnx|883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c
-vocoder.onnx|https://huggingface.co/Supertone/supertonic-3/resolve/main/onnx/vocoder.onnx|085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba
+duration_predictor.onnx|https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/onnx/duration_predictor.onnx|6d556b3691165c364be91dc0bd894656b5949f5acd2750d8ec2f954010845011
+text_encoder.onnx|https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/onnx/text_encoder.onnx|dd5f535ed629f7df86071043e15f541ce1b2ab7f1bdbce4c7892b307bca79fa3
+est_q8.onnx|https://raw.githubusercontent.com/potatoguy79/acos2-updates/main/voice/2/est_q8.onnx|90a9d4a8ee02f1e9569a9833b12da1660c2e8bc73b0b068439e4e9886209c15c
+vocoder.onnx|https://huggingface.co/Supertone/supertonic-2/resolve/75e6727618a02f323c720cba9478152d4bc16ca4/onnx/vocoder.onnx|19bd51f47a186069c752403518a40f7ea4c647455056d2511f7249691ecddf7c

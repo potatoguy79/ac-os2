@@ -1,7 +1,7 @@
 #!/bin/bash
 # Puts AC OS2 on a Rabbit R1, from a Mac or a Linux PC. Start it with install-mac.command or install-linux.sh.
 cd "$(dirname "$0")" || exit 1
-HERE="$PWD"; WORK="$HERE/../downloads"; mkdir -p "$WORK/apps" "$WORK/voice"; LOG="$WORK/log.txt"; MAC=; [ "$(uname)" = Darwin ] && MAC=1
+HERE="$PWD"; WORK="$HERE/../downloads"; mkdir -p "$WORK/apps" "$WORK/voice2"; LOG="$WORK/log.txt"; MAC=; [ "$(uname)" = Darwin ] && MAC=1
 FINAL=e188b1be64b5dfbbc1ed60e7de41291ecf605d0d7ac96d87b071da1732672609; SYS="$WORK/acos2-system.img"
 b=$'\033[1m'; g=$'\033[32m'; y=$'\033[33m'; r=$'\033[31m'; n=$'\033[0m'
 say() { echo "$*"; echo "$*" >> "$LOG"; }
@@ -59,8 +59,8 @@ curl -fsL --retry 5 -o "$WORK/latest.json" https://raw.githubusercontent.com/pot
 perl -0777 -ne 'while (/"package":\s*"([\w.]+)",\s*"url":\s*"(https:[^"]+)",\s*"sha256":\s*"([0-9a-f]{64})"/g) { print "$1|$2|$3\n" }' "$WORK/latest.json" > "$WORK/apps.txt"
 grep -q '^os.ac.shell|' "$WORK/apps.txt" || die "The list of apps came out wrong. Try again in a few minutes."
 while IFS='|' read -r p u s; do get "$p" "$u" "$s" "$WORK/apps/$p.apk" </dev/null || die "Couldn't download $p."; done < "$WORK/apps.txt"
-if [ -z "$ACOS_SKIP_VOICE" ]; then say "  Jarvis's voice (400 MB)"
-  for f in duration_predictor text_encoder vector_estimator vocoder; do l=$(link $f.onnx); get $f "$(echo "$l" | cut -d'|' -f2)" "$(echo "$l" | cut -d'|' -f3)" "$WORK/voice/$f.onnx" || { say "${y}  Couldn't download it. Jarvis will use Android's plain voice instead.${n}"; rm -f "$WORK/voice/"*; break; }; done; fi
+if [ -z "$ACOS_SKIP_VOICE" ]; then say "  Jarvis's voice (165 MB)"
+  for f in duration_predictor text_encoder est_q8 vocoder; do l=$(link $f.onnx); get $f "$(echo "$l" | cut -d'|' -f2)" "$(echo "$l" | cut -d'|' -f3)" "$WORK/voice2/$f.onnx" || { say "${y}  Couldn't download it. Jarvis will use Android's plain voice instead.${n}"; rm -f "$WORK/voice2/"*; break; }; done; fi
 if [ -f "$SYS" ] && [ "$(sum "$SYS")" = "$FINAL" ]; then say "  The system is already here"
 else
   say "  Android itself (1.4 GB)"; l=$(link android.img.gz); get android "$(echo "$l" | cut -d'|' -f2)" "$(echo "$l" | cut -d'|' -f3)" "$WORK/android.img.gz" || die "Couldn't download Android. SourceForge is sometimes slow; try again in a while."
@@ -138,9 +138,9 @@ i=0; while [ "$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r'
 say "  Installing the apps"
 for p in os.ac.shell $(cut -d'|' -f1 "$WORK/apps.txt" | grep -v '^os.ac.shell$'); do say "    $p"; "$ADB" install -r -g "$WORK/apps/$p.apk" >> "$LOG" 2>&1 </dev/null || { sleep 5; "$ADB" install -r -g "$WORK/apps/$p.apk" >> "$LOG" 2>&1 </dev/null; } || die "Couldn't install $p."; done
 say "  Teaching Jarvis to hear and speak"
-D=/sdcard/Android/data/os.ac.shell/files; "$ADB" shell mkdir -p $D/stt $D/voice </dev/null
+D=/sdcard/Android/data/os.ac.shell/files; "$ADB" shell mkdir -p $D/stt $D/voice2 </dev/null
 for f in encoder.onnx decoder.onnx joiner.onnx tokens.txt; do "$ADB" push jarvis/$f $D/stt/ >> "$LOG" 2>&1 || say "${y}    $f didn't copy${n}"; done
-if [ -f "$WORK/voice/vocoder.onnx" ]; then for f in "$WORK"/voice/*.onnx jarvis/indexer.bin jarvis/voice_M2.bin jarvis/meta.json; do "$ADB" push "$f" $D/voice/ >> "$LOG" 2>&1 || say "${y}    $(basename "$f") didn't copy${n}"; done; fi
+if [ -f "$WORK/voice2/vocoder.onnx" ]; then for f in "$WORK"/voice2/*.onnx jarvis/indexer.bin jarvis/voice_M2.bin jarvis/meta.json; do "$ADB" push "$f" $D/voice2/ >> "$LOG" 2>&1 || say "${y}    $(basename "$f") didn't copy${n}"; done; fi
 say "  Setting it up"
 "$ADB" root >> "$LOG" 2>&1; sleep 3; i=0; while ! online && [ $i -lt 30 ]; do i=$((i+1)); sleep 1; done
 "$ADB" push on-r1.sh /data/local/tmp/ >> "$LOG" 2>&1; "$ADB" shell "sh /data/local/tmp/on-r1.sh" </dev/null | tee -a "$LOG" | grep -q ready || die "Setting it up didn't finish. Run this again."
