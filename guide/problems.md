@@ -49,7 +49,7 @@ Give it 15 minutes. If it's still stuck:
 
 ## Jarvis sounds like a robot
 
-His voice didn't download. Turn on **USB debugging** in Settings, Device testing, plug in the R1 and run the installer again.
+His voice didn't download. Turn on **USB debugging** in Settings, Security, plug in the R1 and run the installer again.
 
 ## Something else
 
