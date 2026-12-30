@@ -19,6 +19,7 @@ Keep USB debugging off when you're not using it. This Android build doesn't ask 
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) for speech recognition ([license](../files/jarvis/LICENSE-hearing.txt))
 - [Parakeet TDT-CTC 110M](https://huggingface.co/nvidia/parakeet-tdt_ctc-110m-en) by NVIDIA for understanding what you said (CC BY 4.0), in [this 8-bit version](https://huggingface.co/punitd/sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8). The R1 downloads it over Wi-Fi, 130 MB, the first time
 - [Supertonic 2](https://huggingface.co/Supertone/supertonic-2) by Supertone Inc. for Jarvis's voice ([license](../files/jarvis/LICENSE-voice.txt), the use restrictions in Attachment A apply to you too). `voice_M2.bin`, `indexer.bin` and `meta.json` are repacked from it, and `est_q8.onnx` is its `vector_estimator.onnx` made smaller (8-bit).
+- [LFM2.5 1.2B](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct) by Liquid AI for answers with no internet (LFM Open License), in [this 4-bit version](https://huggingface.co/litert-community/LFM2.5-1.2B-Instruct). Optional, 736 MB: open Offline brain on the R1 to get it
 - [Inter](https://rsms.me/inter/) by Rasmus Andersson
 - [Open-Meteo](https://open-meteo.com) for weather
 
