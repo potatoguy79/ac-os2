@@ -16,7 +16,7 @@ A new OS for the R1. It runs Android underneath, so you can install Spotify, You
 
 - [Windows](guide/windows.md)
 - [Mac](guide/mac.md)
-- [Linux](guide/linux.md)
+- [Linux](guide/linux.md) (good luck)
 
 You need a USB-C data cable, 10 GB free on your computer and about 45 minutes.
 
