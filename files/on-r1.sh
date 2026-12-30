@@ -33,6 +33,7 @@ for k in doze_enabled doze_always_on doze_pick_up_gesture doze_tap_gesture doze_
 q cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural
 q settings put secure immersive_mode_confirmations confirmed
 q device_config put systemui clipboard_overlay_enabled false
+for f in ignore_incompleted_ipv6_dns_server ignore_incompleted_ipv6_default_router mcast_resolicit router_mac_change_failure_only_after_roam; do q device_config put connectivity ip_reachability_${f}_version 1; done   # stay on Wi-Fi when the router goes quiet for a moment
 q settings put global heads_up_notifications_enabled 0
 q cmd uimode night yes
 settings put secure theme_customization_overlay_packages '{"android.theme.customization.system_palette":"4CD6B4","android.theme.customization.accent_color":"4CD6B4","android.theme.customization.color_source":"preset"}' >/dev/null 2>&1
